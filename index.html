@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartop | Alquila autos validados de propietarios locales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
+            <circle cx="7" cy="17" r="2" />
+            <path d="M9 17h6" />
+            <circle cx="17" cy="17" r="2" />
+          </svg>
+        </span>
+        Car<span>top</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#catalogo">Explorar autos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#validacion">Validación Cartop</a>
+        <a href="#ganancias">Conviértete en Host</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="btnOpenHostNav">Publicar mi auto</button>
+        <a href="#catalogo" class="btn btn-primary">Alquilar ahora</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="dot"></span>
+          Marketplace P2P · Autos 100% Validados
+        </div>
+        <h1>Conduce el auto ideal de un anfitrión verificado, sin filas ni trámites.</h1>
+        <p class="hero-subtitle">
+          Cartop conecta a propietarios (<strong>Hosts</strong>) que rentabilizan sus vehículos certificados con conductores (<strong>Guests</strong>) que buscan libertad, transparencia y seguro incluido en cada viaje.
+        </p>
+
+        <!-- BUSCADOR PRINCIPAL -->
+        <form class="search-box" id="heroSearchForm">
+          <div class="search-field">
+            <label for="searchCity">Ubicación</label>
+            <input type="text" id="searchCity" placeholder="Ej. Lima, Miraflores, San Isidro..." />
+          </div>
+          <div class="divider"></div>
+          <div class="search-field">
+            <label for="pickupDate">Recogida</label>
+            <input type="date" id="pickupDate" required />
+          </div>
+          <div class="divider"></div>
+          <div class="search-field">
+            <label for="returnDate">Devolución</label>
+            <input type="date" id="returnDate" required />
+          </div>
+          <button type="submit" class="btn btn-primary search-btn">Buscar autos</button>
+        </form>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>+1,400</strong>
+            <span>Autos validados</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Inspección técnica</span>
+          </div>
+          <div class="stat-item">
+            <strong>4.9/5 ★</strong>
+            <span>Calificación promedio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <img
+            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80"
+            alt="Auto deportivo disponible en Cartop"
+          />
+          <div class="floating-badge top-left">
+            <span class="verified-check">✓</span>
+            <div>
+              <strong>Inspección Cartop Aprobada</strong>
+              <small>Documentos y mecánica verificados</small>
+            </div>
+          </div>
+          <div class="floating-badge bottom-right">
+            <div>
+              <small>Ingreso promedio Host</small>
+              <strong>$680 USD / mes</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE AUTOS (GUEST) -->
+  <section class="section catalog-section" id="catalogo">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Catálogo en vivo</span>
+          <h2>Autos validados listos para reservar</h2>
+        </div>
+        <div class="filter-controls">
+          <div class="category-pills" id="categoryFilters">
+            <button class="filter-pill active" data-category="all">Todos</button>
+            <button class="filter-pill" data-category="SUV">SUV</button>
+            <button class="filter-pill" data-category="Sedán">Sedán</button>
+            <button class="filter-pill" data-category="Deportivo">Deportivo</button>
+            <button class="filter-pill" data-category="Eléctrico">Eléctrico</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cars-grid" id="carsGrid">
+        <!-- Renderizado dinámicamente desde script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA (DUAL: GUEST & HOST) -->
+  <section class="section how-section" id="como-funciona">
+    <div class="container">
+      <div class="section-header center">
+        <span class="section-tag">Ecosistema Cartop</span>
+        <h2>Un modelo pensado para ambos lados del camino</h2>
+        <p>Elige tu rol para ver cómo funciona nuestra plataforma intermediaria.</p>
+
+        <div class="role-switcher" role="tablist">
+          <button class="role-btn active" data-role="guest">Soy Guest (Quiero alquilar)</button>
+          <button class="role-btn" data-role="host">Soy Host (Tengo un auto)</button>
+        </div>
+      </div>
+
+      <!-- FLUJO GUEST -->
+      <div class="steps-grid active" id="steps-guest">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Explora y filtra el catálogo</h3>
+          <p>Busca por ciudad, fechas y categoría. Revisa fotos reales, reseñas de otros usuarios y el sello de validación técnica de Cartop.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Reserva y paga con seguridad</h3>
+          <p>Selecciona tus días y realiza el pago protegido dentro de Cartop. Tu dinero queda resguardado hasta que recibas las llaves del vehículo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Recoge el auto y disfruta</h3>
+          <p>Coordina el punto de entrega con el Host, realiza el check-in digital en la app y conduce respaldado por nuestra cobertura integral.</p>
+        </div>
+      </div>
+
+      <!-- FLUJO HOST -->
+      <div class="steps-grid" id="steps-host">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h3>Registra tu vehículo gratis</h3>
+          <p>Sube los datos, fotos y documentos de tu auto en menos de 5 minutos. Tú decides tu tarifa diaria y los días disponibles.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h3>Validación técnica y legal</h3>
+          <p>Nuestro equipo verifica antecedentes, SOAT/seguro vigente y realiza una inspección multipunto para otorgar la insignia <strong>Validado por Cartop</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h3>Acepta reservas y cobra</h3>
+          <p>Recibe solicitudes de Guests verificados, entrega tu auto de forma segura y recibe tus ganancias directamente en tu cuenta bancaria.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDACIÓN Y CONFIANZA -->
+  <section class="section trust-section" id="validacion">
+    <div class="container trust-grid">
+      <div class="trust-info">
+        <span class="section-tag">Garantía Cartop</span>
+        <h2>Ningún auto entra al catálogo sin pasar nuestro filtro</h2>
+        <p>Como plataforma intermediaria, protegemos tanto el patrimonio del propietario como la seguridad del conductor en cada kilómetro.</p>
+
+        <ul class="trust-list">
+          <li>
+            <span class="trust-icon">🛡️</span>
+            <div>
+              <strong>Inspección de 45 puntos</strong>
+              <p>Validamos frenos, neumáticos, documentación legal y estado general antes de activar cualquier publicación.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trust-icon">🪪</span>
+            <div>
+              <strong>Verificación biométrica de Guests</strong>
+              <p>Validamos licencia de conducir vigente, historial y documento de identidad de cada usuario antes de permitirle reservar.</p>
+            </div>
+          </li>
+          <li>
+            <span class="trust-icon">💳</span>
+            <div>
+              <strong>Pagos en custodia y asistencia 24/7</strong>
+              <p>Transacciones encriptadas, cobertura ante imprevistos y soporte en ruta las 24 horas durante todo el alquiler.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CALCULADORA DE INGRESOS HOST -->
+      <div class="calculator-card" id="ganancias">
+        <div class="calc-header">
+          <span class="badge-host">Para Propietarios (Hosts)</span>
+          <h3>Calcula cuánto puede generar tu auto</h3>
+          <p>Estima tus ingresos mensuales compartiendo tu vehículo cuando no lo usas.</p>
+        </div>
+
+        <div class="calc-control">
+          <label for="carTierSelect">Tipo de vehículo</label>
+          <select id="carTierSelect">
+            <option value="38">Compacto / Económico ($38/día)</option>
+            <option value="52" selected>Sedán Ejecutivo ($52/día)</option>
+            <option value="75">SUV Familiar ($75/día)</option>
+            <option value="120">Deportivo / Eléctrico Premium ($120/día)</option>
+          </select>
+        </div>
+
+        <div class="calc-control">
+          <div class="range-label">
+            <label for="daysRange">Días alquilados al mes</label>
+            <strong id="daysOutput">12 días</strong>
+          </div>
+          <input type="range" id="daysRange" min="1" max="30" value="12" />
+        </div>
+
+        <div class="calc-result">
+          <span>Ingreso mensual estimado</span>
+          <div class="amount" id="monthlyEarnings">$624 USD</div>
+          <small>Equivalente a <strong id="yearlyEarnings">$7,488 USD</strong> al año</small>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="btnStartHost">Publicar y validar mi auto</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="section faq-section">
+    <div class="container faq-container">
+      <div class="section-header center">
+        <span class="section-tag">Dudas frecuentes</span>
+        <h2>Todo claro antes de arrancar</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Cómo valida Cartop los autos de los propietarios?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Todo vehículo registrado pasa por una revisión documental (propiedad, impuestos, seguro vigente) y una inspección técnica presencial o en talleres aliados para certificar su seguridad mecánica.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Qué ocurre si hay un inconveniente durante el viaje?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Cada reserva realizada y pagada dentro de Cartop incluye cobertura de protección vehicular y línea de asistencia vial 24/7 para resolver cualquier percance sin afectar el historial personal del Host.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            ¿Cuándo recibe el pago el Host por su auto?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>El Guest paga el total al confirmar la reserva. Cartop retiene el monto de forma segura y libera las ganancias al Host 24 horas después de iniciado el viaje mediante transferencia bancaria.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo footer-logo">Car<span>top</span></a>
+        <p>La plataforma líder de alquiler de autos entre personas. Vehículos validados, conductores verificados y viajes sin complicaciones.</p>
+      </div>
+      <div>
+        <h4>Para Guests</h4>
+        <ul>
+          <li><a href="#catalogo">Explorar catálogo</a></li>
+          <li><a href="#validacion">Seguridad y seguro</a></li>
+          <li><a href="#como-funciona">Cómo reservar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Para Hosts</h4>
+        <ul>
+          <li><a href="#ganancias">Calculadora de ingresos</a></li>
+          <li><a href="#validacion">Proceso de validación</a></li>
+          <li><a href="#" id="footerHostLink">Registrar vehículo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>soporte@cartop.app</li>
+          <li>Asistencia 24/7 en ruta</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Cartop Technologies. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: RESERVA Y PAGO (GUEST) -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" data-close="bookingModal">&times;</button>
+      <span class="modal-tag">Reserva inmediata · Pago protegido</span>
+      <h3 id="modalCarTitle">Reservar vehículo</h3>
+      <p class="modal-host" id="modalCarHost">Host verificado</p>
+
+      <form id="bookingForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="modalPickup">Fecha inicio</label>
+            <input type="date" id="modalPickup" required />
+          </div>
+          <div class="form-group">
+            <label for="modalReturn">Fecha fin</label>
+            <input type="date" id="modalReturn" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guestName">Nombre completo del conductor (Guest)</label>
+          <input type="text" id="guestName" placeholder="Ej. Carlos Mendoza" required />
+        </div>
+
+        <div class="form-group">
+          <label for="guestLicense">N° Licencia de conducir</label>
+          <input type="text" id="guestLicense" placeholder="Ej. Q-45892104" required />
+        </div>
+
+        <div class="price-summary">
+          <div class="summary-line">
+            <span id="summaryRate">$55 x 3 días</span>
+            <span id="summarySubtotal">$165.00</span>
+          </div>
+          <div class="summary-line">
+            <span>Seguro Cartop y tarifa de servicio (12%)</span>
+            <span id="summaryFee">$19.80</span>
+          </div>
+          <div class="summary-line total">
+            <span>Total a pagar</span>
+            <strong id="summaryTotal">$184.80 USD</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Confirmar y pagar reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REGISTRO DE AUTO PARA VALIDACIÓN (HOST) -->
+  <div class="modal-backdrop" id="hostModal">
+    <div class="modal">
+      <button class="modal-close" data-close="hostModal">&times;</button>
+      <span class="modal-tag">Programa de Hosts Cartop</span>
+      <h3>Publica tu auto para validación</h3>
+      <p class="modal-host">Completa los datos básicos. Un inspector de Cartop te contactará en menos de 24h.</p>
+
+      <form id="hostForm" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostCarBrand">Marca y Modelo</label>
+            <input type="text" id="hostCarBrand" placeholder="Ej. Toyota RAV4" required />
+          </div>
+          <div class="form-group">
+            <label for="hostCarYear">Año</label>
+            <input type="number" id="hostCarYear" min="2015" max="2026" placeholder="2023" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hostCarCity">Ciudad</label>
+            <input type="text" id="hostCarCity" placeholder="Ej. Lima" required />
+          </div>
+          <div class="form-group">
+            <label for="hostCarPrice">Tarifa deseada ($/día)</label>
+            <input type="number" id="hostCarPrice" min="20" max="500" placeholder="60" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hostPhone">Teléfono / WhatsApp del propietario</label>
+          <input type="tel" id="hostPhone" placeholder="+51 999 888 777" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Solicitar validación gratuita</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
